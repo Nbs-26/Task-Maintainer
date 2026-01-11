@@ -1,0 +1,8 @@
+.flex-container {
+    display: flex;
+}
+
+.flex-item-right {
+    margin-left: auto;
+    margin-right: 0;
+}

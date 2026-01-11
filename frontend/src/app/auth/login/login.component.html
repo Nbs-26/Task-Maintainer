@@ -1,0 +1,55 @@
+<div class="login-wrapper">
+    <!-- <p-toast /> -->
+    <div class="login-card">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to continue to Task Maintainer</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-container">
+                    <input id="email" type="email" formControlName="email" placeholder="name@company.com"
+                        [class.invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.dirty" />
+                </div>
+                <div class="error-feedback" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.dirty">
+                    Please enter a valid email address.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                    <input id="password" type="password" formControlName="password" placeholder="••••••••"
+                        [class.invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.dirty" />
+                </div>
+                <div class="error-feedback"
+                    *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.dirty">
+                    Password must be at least 6 characters.
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" [disabled]="loading || loginForm.invalid">
+                    <ng-container *ngIf="!loading; else loadingState">
+                        Sign In
+                    </ng-container>
+                    <ng-template #loadingState>
+                        <span class="spinner"></span> Processing...
+                    </ng-template>
+                </button>
+            </div>
+
+            <div class="global-error" *ngIf="errorMessage">
+                <i class="error-icon">⚠</i>
+                <span>{{ errorMessage }}</span>
+            </div>
+
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? <a href="/register">Register</a></p>
+        </div>
+    </div>
+</div>
